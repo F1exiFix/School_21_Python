@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Крестики-нолики</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Крестики-нолики</h1>
+
+    <section id="auth">
+        <h2>Авторизация</h2>
+        <input id="login" placeholder="Логин">
+        <input id="password" placeholder="Пароль" type="password">
+        <button onclick="signUp()">Регистрация</button>
+        <button onclick="signIn()">Войти</button>
+        <p id="auth-status"></p>
+    </section>
+
+    <section id="game-controls" style="display:none;">
+        <h2>Игра</h2>
+        <button onclick="createGame(false)">Создать (с человеком)</button>
+        <button onclick="createGame(true)">Создать (с компьютером)</button>
+        <button onclick="loadAvailable()">Доступные игры</button>
+        <ul id="available-games"></ul>
+        <p id="game-status"></p>
+    </section>
+
+    <section id="board-section" style="display:none;">
+        <h2>Поле</h2>
+        <div id="board"></div>
+        <p id="turn-status"></p>
+    </section>
+
+    <section id="history-section" style="display:none;">
+        <h2>История игр</h2>
+        <button onclick="loadHistory()">Загрузить</button>
+        <ul id="history"></ul>
+    </section>
+
+    <section id="leaderboard-section" style="display:none;">
+        <h2>Таблица лидеров</h2>
+        <button onclick="loadLeaderboard()">Загрузить</button>
+        <ul id="leaderboard"></ul>
+    </section>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html> 
